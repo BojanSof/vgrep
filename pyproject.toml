@@ -1,0 +1,27 @@
+[project]
+name = "vgrep"
+version = "0.1.0"
+description = "Local semantic search CLI for text and code."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "chromadb>=1.0.0",
+    "pathspec>=0.12.1",
+    "rich>=13.7.0",
+    "sentence-transformers>=3.0.0",
+    "tree-sitter>=0.24.0",
+    "tree-sitter-languages>=1.10.2",
+    "typer>=0.12.0",
+]
+
+[project.scripts]
+vgrep = "vgrep.cli:app"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.11.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
